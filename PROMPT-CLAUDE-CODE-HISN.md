@@ -1,47 +1,64 @@
-# Prompt pour Claude Code — HISN
+# Prompt Claude Code — intégrer les maquettes HISN
 
-Je veux intégrer le design de mes maquettes HISN dans l’application principale du dépôt.
+Je veux que tu mettes à jour l’interface de l’application principale HISN en t’appuyant réellement sur les maquettes publiées ici :
 
-## Références jointes
+https://github.com/ademhadj32/hisn-maquettes
 
-- `hisn-dashboard.html` : référence principale pour le logiciel et son tableau de bord.
-- `hisn-assistant-soc.html` : référence dédiée à l’espace Assistant SOC, avec accueil personnalisé, historique, suggestions et animations.
-- `hisn-login.html` : référence dédiée à la page de connexion, son ambiance animée, ses champs et ses retours d’interface.
-- `hisn-dynamic-site.html` : référence pour le site vitrine et son héros animé.
-- `hisn-mark.png` : logo à utiliser.
+Le dépôt principal à examiner est :
 
-Commence par ouvrir ces fichiers et explorer le code du dépôt. Comprends les routes, composants, API et fonctions déjà présentes. Ensuite, applique le design des maquettes à l’application existante.
+https://github.com/gueltamohamed17/HISN
 
-## Direction visuelle
+## Maquettes à consulter en premier
 
-Reprends en priorité le dashboard : sidebar, topbar, palette bleu nuit et cyan, cartes, tableaux, indicateurs, graphiques, boutons et espacements. Pour l’Assistant SOC, utilise `hisn-assistant-soc.html` comme référence d’interface : accueil « Bonjour, [nom] », historique des conversations, recherche, suggestions de questions, fond étoilé interactif et transitions fluides. Pour la connexion, utilise `hisn-login.html` comme référence visuelle : ambiance bleu nuit, halo interactif, animations légères, formulaire accessible et responsive. Lie l’authentification et la récupération de mot de passe aux routes réellement présentes; ne conserve pas les actions de démonstration dans le produit. Garde l’avertissement sur l’absence de LLM cloud configuré et la note de confidentialité. N’affiche pas les réponses de démonstration comme des réponses issues du backend. Utilise la maquette du site pour le héros, les sections vitrines et le mouvement des éléments. Garde le logo HISN.
+- `hisn-dynamic-site.html` : référence visuelle principale du site vitrine, surtout son grand héros bleu.
+- `hisn-dashboard.html` : référence de l’application et du tableau de bord.
+- `hisn-assistant-soc.html` : référence de l’espace Assistant SOC.
+- `hisn-mark.png` : logo HISN.
 
-## Animations à intégrer
+Lis aussi le `README.md` des maquettes. Ouvre vraiment les fichiers HTML pour examiner la composition, les couleurs, les espacements, le contenu et les animations. Puis explore la page actuelle correspondante dans l’application HISN avant de modifier son code.
 
-- Dans le grand héros bleu du site, ajoute un halo bleu visible mais doux qui suit le pointeur.
-- Donne un léger effet de profondeur à l’aperçu du tableau de bord au mouvement de la souris.
-- Fais réagir le panneau Copilote HISN du dashboard au pointeur avec une lumière bleue.
-- Anime doucement l’apparition des cartes et les chiffres des indicateurs.
-- Ajoute des retours visuels cohérents au survol et au clic sur boutons, filtres, menus et cartes.
-- Fais défiler en continu les logos ou technologies réellement présents dans le produit; suspends le défilement au survol.
-- Respecte `prefers-reduced-motion`, le responsive et les performances.
+## Priorité 1 — corriger la page d’accueil
 
-## Fonctionnalités HISN à représenter
+La page d’accueil actuelle ne ressemble pas encore assez à `hisn-dynamic-site.html`. Le héros est le problème le plus visible. Reproduis son aspect et sa composition de près, sans remplacer le contenu par une version simplifiée ou réarrangée.
 
-Le descriptif fourni présente HISN comme une plateforme d’administration qui couvre la configuration initiale, la connexion et les sessions, la gestion des utilisateurs, les rôles et permissions RBAC, les connecteurs, les paramètres et les journaux d’audit en lecture seule. Un flux `/ws/audit` est mentionné, à utiliser seulement si son implémentation est confirmée dans le dépôt.
+Dans le grand héros bleu nuit, garde cette hiérarchie et ces textes :
 
-Explore les pages et menus disponibles. Rends les boutons, filtres, formulaires et actions fonctionnels en les reliant aux API et fonctions réelles du projet. Préserve l’authentification, les permissions serveur, les protections CSRF, les sessions et le masquage des secrets.
+- Titre : « Gardez une longueur d’avance. »
+- Texte : « HISN rassemble vos alertes, vos investigations et vos réponses dans un espace clair, assisté par l’intelligence et pensé pour les équipes de sécurité. »
+- Boutons « Découvrir HISN » et « Voir comment ça marche ».
+- À droite, le panneau de démonstration « HISN / SECURITY OPERATIONS » avec l’état « SYSTÈME ACTIF », les statistiques « MENACES ANALYSÉES · 24 H / 1 284 » et « INCIDENTS ACTIFS / 18 », leurs mini-graphiques SVG et le « FIL DE SÉCURITÉ · EN DIRECT » avec les trois événements de la maquette.
 
-N’invente pas d’intégrations, de données de production ou de fonctions backend. Si une fonction visible dans les maquettes n’existe pas dans le projet, indique-le et montre clairement qu’elle est indisponible ou en cours de développement. N’utilise des données fictives que dans un environnement de démonstration isolé.
+Rétablis un fond bleu nuit couvrant tout le héros, les textes blancs et bleu clair, le panneau sombre à droite et l’équilibre gauche/droite montré dans la maquette. Fais en sorte que la zone bleue ne se réduise pas à une petite bande ou ne disparaisse pas : vérifie sa hauteur, sa largeur, son débordement et son comportement aux tailles d’écran courantes. Garde le logo et le bandeau des technologies qui défilent sous le héros. Le halo cyan doit suivre le pointeur dans le héros comme dans la maquette, avec une grille discrète et des animations douces. Compare le résultat à `hisn-dynamic-site.html` et corrige les écarts visuels les plus évidents avant de terminer.
+
+## Priorité 2 — Assistant SOC
+
+Reprends `hisn-assistant-soc.html` pour l’espace Assistant SOC :
+
+- Accueil personnalisé « Bonjour, [nom du profil connecté] ».
+- Fond bleu nuit étoilé, lueur cyan interactive liée au pointeur et mouvements fluides.
+- Panneau d’historique avec recherche et conversations précédentes réellement disponibles dans l’application.
+- Les quatre suggestions : incidents à examiner, score de posture, vulnérabilités et défense contre la force brute (T1110).
+- Champ de question clairement visible.
+- Texte de confidentialité : IP internes, hôtes, utilisateurs et secrets sont masqués avant tout envoi; l’assistant ne peut lancer aucune action.
+- Si aucun LLM cloud n’est configuré, garde le message correspondant et le lien vers les Paramètres.
+
+Relie l’historique aux conversations réellement prises en charge par l’application. N’affiche pas les exemples de la maquette comme de vraies conversations utilisateur. Si le dépôt ne stocke pas l’historique, respecte le comportement réellement prévu et signale clairement cette limite au lieu de simuler une persistance.
+
+## Direction visuelle et mouvement
+
+Garde le langage graphique HISN : bleu nuit, cyan, surfaces claires dans le tableau de bord, typographie et icônes cohérentes, espacements maîtrisés. Réutilise les composants et styles déjà présents quand ils correspondent aux maquettes. Ajoute les animations sans sacrifier la lisibilité, la navigation au clavier ou les performances. Respecte `prefers-reduced-motion` et adapte les écrans au mobile, à la tablette et au bureau.
+
+## Fonctionnalités et sécurité
+
+Explore les routes, menus, formulaires, API et fonctions déjà implémentés. Relie les actions de l’interface aux fonctions réelles du projet. Préserve l’authentification, les sessions, les rôles et permissions RBAC, les protections CSRF, les journaux d’audit et le masquage des secrets. N’invente ni intégration, ni données de production, ni fonctionnement backend. N’affiche jamais une réponse factice comme si elle venait d’un LLM connecté.
 
 ## Méthode et limites
 
-1. Inspecte le dépôt et identifie la stack, les routes, composants, API et tests déjà présents.
-2. Applique le thème dans l’application principale, sans créer une application parallèle.
-3. Garde les comportements et intégrations existants; ne supprime pas de fonction sans explication.
-4. Vérifie les affichages mobile, tablette et ordinateur ainsi que les interactions importantes.
-5. Lance seulement les vérifications déjà prévues par le dépôt et rapporte leur résultat réel.
-6. Ne modifie aucune donnée réelle et ne réalise aucune action destructive.
-7. Ne commit, ne pousse et ne déploie rien sans mon accord.
-8. Termine par un résumé des fichiers modifiés, des fonctions reliées au backend, des limites constatées et des vérifications réalisées.
+1. Inspecte le dépôt principal, identifie la stack et retrouve les pages d’accueil, connexion, dashboard et Assistant SOC.
+2. Examine les maquettes publiées et relève les différences entre l’interface actuelle et les références.
+3. Corrige en priorité la page d’accueil pour retrouver le héros bleu et sa composition de référence.
+4. Aligne l’Assistant SOC sur sa maquette en respectant les possibilités réellement disponibles dans le projet.
+5. Garde les comportements existants et n’efface aucune fonction sans expliquer pourquoi.
+6. Résume les fichiers modifiés, ce qui est réellement connecté au backend et les limites rencontrées.
+7. Ne commit, ne pousse ni ne déploie les changements sans mon accord.
 

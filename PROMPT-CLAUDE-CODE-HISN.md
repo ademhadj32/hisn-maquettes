@@ -6,6 +6,7 @@ Je veux intégrer le design de mes maquettes HISN dans l’application principal
 
 - `hisn-dashboard.html` : référence principale pour le logiciel et son tableau de bord.
 - `hisn-assistant-soc.html` : référence dédiée à l’espace Assistant SOC, avec accueil personnalisé, historique, suggestions et animations.
+- `hisn-login.html` : référence dédiée à la page de connexion, son ambiance animée, ses champs et ses retours d’interface.
 - `hisn-dynamic-site.html` : référence pour le site vitrine et son héros animé.
 - `hisn-mark.png` : logo à utiliser.
 
@@ -13,7 +14,7 @@ Commence par ouvrir ces fichiers et explorer le code du dépôt. Comprends les r
 
 ## Direction visuelle
 
-Reprends en priorité le dashboard : sidebar, topbar, palette bleu nuit et cyan, cartes, tableaux, indicateurs, graphiques, boutons et espacements. Pour l’Assistant SOC, utilise `hisn-assistant-soc.html` comme référence d’interface : accueil « Bonjour, [nom] », historique des conversations, recherche, suggestions de questions, fond étoilé interactif et transitions fluides. Garde l’avertissement sur l’absence de LLM cloud configuré et la note de confidentialité. N’affiche pas les réponses de démonstration comme des réponses issues du backend. Utilise la maquette du site pour le héros, les sections vitrines et le mouvement des éléments. Garde le logo HISN.
+Reprends en priorité le dashboard : sidebar, topbar, palette bleu nuit et cyan, cartes, tableaux, indicateurs, graphiques, boutons et espacements. Pour l’Assistant SOC, utilise `hisn-assistant-soc.html` comme référence d’interface : accueil « Bonjour, [nom] », historique des conversations, recherche, suggestions de questions, fond étoilé interactif et transitions fluides. Pour la connexion, utilise `hisn-login.html` comme référence visuelle : ambiance bleu nuit, halo interactif, animations légères, formulaire accessible et responsive. Lie l’authentification et la récupération de mot de passe aux routes réellement présentes; ne conserve pas les actions de démonstration dans le produit. Garde l’avertissement sur l’absence de LLM cloud configuré et la note de confidentialité. N’affiche pas les réponses de démonstration comme des réponses issues du backend. Utilise la maquette du site pour le héros, les sections vitrines et le mouvement des éléments. Garde le logo HISN.
 
 ## Animations à intégrer
 

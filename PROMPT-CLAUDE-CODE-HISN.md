@@ -34,7 +34,7 @@ Rétablis un fond bleu nuit couvrant tout le héros, les textes blancs et bleu c
 
 Reprends `hisn-assistant-soc.html` pour l’espace Assistant SOC :
 
-- Accueil personnalisé « Bonjour, [nom du profil connecté] ».
+- Accueil personnalisé avec une salutation déterminée par l’heure locale et le nom du profil connecté (« Bonjour », « Bon après-midi » ou « Bonsoir »). Ne laisse pas un « Bonjour » fixe s’afficher le soir ou la nuit.
 - Fond bleu nuit étoilé, lueur cyan interactive liée au pointeur et mouvements fluides.
 - Panneau d’historique avec recherche et conversations précédentes réellement disponibles dans l’application.
 - Les quatre suggestions : incidents à examiner, score de posture, vulnérabilités et défense contre la force brute (T1110).
@@ -43,6 +43,12 @@ Reprends `hisn-assistant-soc.html` pour l’espace Assistant SOC :
 - Si aucun LLM cloud n’est configuré, garde le message correspondant et le lien vers les Paramètres.
 
 Relie l’historique aux conversations réellement prises en charge par l’application. N’affiche pas les exemples de la maquette comme de vraies conversations utilisateur. Si le dépôt ne stocke pas l’historique, respecte le comportement réellement prévu et signale clairement cette limite au lieu de simuler une persistance.
+
+## Priorité 3 — accueil animé après connexion
+
+Garde le formulaire de connexion et son fonctionnement actuels. Après une authentification réellement réussie, affiche brièvement un grand message d’accueil animé avec le nom du profil connecté, puis ouvre automatiquement le dashboard normal. Le texte doit suivre l’heure locale : « Bonjour, [nom] » le matin et dans la journée, « Bonsoir, [nom] » le soir et la nuit. Tu peux utiliser « Bon après-midi, [nom] » si cela s’intègre naturellement au produit. Utilise le fuseau horaire déjà défini par l’application; s’il n’y en a pas, celui du navigateur. Si le nom du profil n’est pas disponible, affiche une formule de bienvenue sans inventer de nom.
+
+Cette animation doit apparaître uniquement après une connexion réussie. Ne change pas le parcours d’authentification, ne contourne pas les contrôles d’accès, ne montre pas l’accueil en cas d’échec, et ne bloque pas l’arrivée au dashboard. Garde une transition courte, fluide, responsive et compatible avec `prefers-reduced-motion`. Sur le dashboard, la salutation doit elle aussi se mettre à jour selon l’heure, au lieu de rester « Bonjour » toute la journée.
 
 ## Direction visuelle et mouvement
 
@@ -58,7 +64,8 @@ Explore les routes, menus, formulaires, API et fonctions déjà implémentés. R
 2. Examine les maquettes publiées et relève les différences entre l’interface actuelle et les références.
 3. Corrige en priorité la page d’accueil pour retrouver le héros bleu et sa composition de référence.
 4. Aligne l’Assistant SOC sur sa maquette en respectant les possibilités réellement disponibles dans le projet.
-5. Garde les comportements existants et n’efface aucune fonction sans expliquer pourquoi.
-6. Résume les fichiers modifiés, ce qui est réellement connecté au backend et les limites rencontrées.
-7. Ne commit, ne pousse ni ne déploie les changements sans mon accord.
+5. Ajoute l’accueil personnalisé temporisé après une authentification réussie et vérifie qu’il mène au dashboard normal.
+6. Garde les comportements existants et n’efface aucune fonction sans expliquer pourquoi.
+7. Résume les fichiers modifiés, ce qui est réellement connecté au backend et les limites rencontrées.
+8. Ne commit, ne pousse ni ne déploie les changements sans mon accord.
 

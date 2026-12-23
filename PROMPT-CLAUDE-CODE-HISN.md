@@ -28,7 +28,7 @@ Dans le grand héros bleu nuit, garde cette hiérarchie et ces textes :
 - Boutons « Découvrir HISN » et « Voir comment ça marche ».
 - À droite, le panneau de démonstration « HISN / SECURITY OPERATIONS » avec l’état « SYSTÈME ACTIF », les statistiques « MENACES ANALYSÉES · 24 H / 1 284 » et « INCIDENTS ACTIFS / 18 », leurs mini-graphiques SVG et le « FIL DE SÉCURITÉ · EN DIRECT » avec les trois événements de la maquette.
 
-Rétablis un fond bleu nuit couvrant tout le héros, les textes blancs et bleu clair, le panneau sombre à droite et l’équilibre gauche/droite montré dans la maquette. Fais en sorte que la zone bleue ne se réduise pas à une petite bande ou ne disparaisse pas : vérifie sa hauteur, sa largeur, son débordement et son comportement aux tailles d’écran courantes. Garde le logo et le bandeau des technologies qui défilent sous le héros. Le halo cyan doit suivre le pointeur dans le héros comme dans la maquette, avec une grille discrète et des animations douces. Compare le résultat à `hisn-dynamic-site.html` et corrige les écarts visuels les plus évidents avant de terminer.
+Rétablis un fond bleu nuit couvrant tout le héros, les textes blancs et bleu clair, le panneau sombre à droite et l’équilibre gauche/droite montré dans la maquette. Fais en sorte que la zone bleue ne se réduise pas à une petite bande ou ne disparaisse pas : vérifie sa hauteur, sa largeur, son débordement et son comportement aux tailles d’écran courantes. Garde le logo et le bandeau des technologies qui défilent sous le héros. Le halo cyan doit suivre le pointeur dans le héros comme dans la maquette, avec une grille discrète et des animations douces. Ajoute aussi une profondeur parallax légère entre le décor, les textes et le panneau lors du défilement, ainsi que des apparitions progressives liées au scroll dans les sections suivantes. Compare le résultat à `hisn-dynamic-site.html` et corrige les écarts visuels les plus évidents avant de terminer.
 
 ## Priorité 2 — Assistant SOC
 
@@ -53,6 +53,16 @@ Cette animation doit apparaître uniquement après une connexion réussie. Ne ch
 ## Direction visuelle et mouvement
 
 Garde le langage graphique HISN : bleu nuit, cyan, surfaces claires dans le tableau de bord, typographie et icônes cohérentes, espacements maîtrisés. Réutilise les composants et styles déjà présents quand ils correspondent aux maquettes. Ajoute les animations sans sacrifier la lisibilité, la navigation au clavier ou les performances. Respecte `prefers-reduced-motion` et adapte les écrans au mobile, à la tablette et au bureau.
+
+## Effets immersifs pour l’accueil et le dashboard
+
+Inspire-toi des expériences interactives de Lusion : https://lusion.co/ . Applique ces effets uniquement à la page d’accueil et au dashboard, sans changer les autres écrans :
+
+- Accueil : fond bleu interactif qui suit doucement la souris, plusieurs couches de parallaxe à des vitesses différentes au scroll, animations de révélation et transitions de fond entre les sections pour créer un scrollytelling fluide.
+- Dashboard : halo discret piloté par le pointeur dans le panneau Copilote HISN, profondeur légère sur les cartes et graphiques, apparitions au scroll et transitions fluides entre les états visuels.
+- Garde les textes, graphiques et commandes très lisibles. Les effets ne doivent jamais gêner la sélection, le clic, le clavier ou les interactions de sécurité.
+- Privilégie CSS, SVG ou Canvas si cela suffit. N’ajoute Three.js, WebGL ou des shaders que si la stack du projet les utilise déjà ou si un effet précis le justifie; vérifie le coût et prévois une version de repli.
+- Réduis ou désactive les mouvements selon `prefers-reduced-motion`, sur les appareils moins puissants et sur mobile lorsque le pointeur n’est pas disponible.
 
 ## Fonctionnalités et sécurité
 
